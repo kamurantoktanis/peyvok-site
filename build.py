@@ -22,7 +22,7 @@ SAYFALAR = [
      ("Peyvok — Lîstika peyvan a Kurmancî", "Peyvok — Kurmancî kelime oyunu", "Peyvok — Kurmanji word game"),
      "Peyvok: Kurmancî (Kurmanji Kurdish) word-connect game for iPhone, iPad and Android."),
     ("privacy.html", "privacy/index.html", "privacy",
-     ("Peyvok — Siyaseta nepenîtiyê", "Peyvok — Gizlilik politikası", "Peyvok — Privacy policy"),
+     ("Peyvok — Polîtîkaya Nepenîtiyê", "Peyvok — Gizlilik politikası", "Peyvok — Privacy policy"),
      "Peyvok privacy policy."),
     ("terms.html", "terms/index.html", "terms",
      ("Peyvok — Şertên bikaranînê", "Peyvok — Kullanım koşulları", "Peyvok — Terms of use"),
