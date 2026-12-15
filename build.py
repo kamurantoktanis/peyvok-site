@@ -12,7 +12,7 @@ Sonra değişen dosyalar GitHub'a gönderilir; GitHub Pages siteyi kendisi yayı
 from pathlib import Path
 
 KOK = Path(__file__).parent
-SURUM = "2026-12-15"
+SURUM = "2026-12-15b"
 # Sitenin kök yolu: GitHub adresinde "/peyvok-site/", kendi alan adına geçince "/" yap.
 TABAN = "/peyvok-site/"  # css/js önbellek anahtarı; stil değişince güncelle
 
