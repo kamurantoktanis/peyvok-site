@@ -12,7 +12,9 @@ Sonra değişen dosyalar GitHub'a gönderilir; GitHub Pages siteyi kendisi yayı
 from pathlib import Path
 
 KOK = Path(__file__).parent
-SURUM = "2026-12-15"  # css/js önbellek anahtarı; stil değişince güncelle
+SURUM = "2026-12-15"
+# Sitenin kök yolu: GitHub adresinde "/peyvok-site/", kendi alan adına geçince "/" yap.
+TABAN = "/peyvok-site/"  # css/js önbellek anahtarı; stil değişince güncelle
 
 SAYFALAR = [
     # (içerik dosyası, çıktı yolu, menü anahtarı, başlıklar ku/tr/en, açıklama)
@@ -33,9 +35,9 @@ SAYFALAR = [
      "Page not found."),
 ]
 
-MENU = [("privacy", "/privacy/", ("Nepenîtî", "Gizlilik", "Privacy")),
-        ("terms", "/terms/", ("Şert", "Koşullar", "Terms")),
-        ("support", "/support/", ("Alîkarî", "Destek", "Support"))]
+MENU = [("privacy", "privacy/", ("Nepenîtî", "Gizlilik", "Privacy")),
+        ("terms", "terms/", ("Şert", "Koşullar", "Terms")),
+        ("support", "support/", ("Alîkarî", "Destek", "Support"))]
 
 
 def etiket(ku, tr, en):
@@ -51,14 +53,14 @@ SABLON = """<!DOCTYPE html>
 <meta name="title-ku" content="{t_ku}"><meta name="title-tr" content="{t_tr}"><meta name="title-en" content="{t_en}">
 <meta name="description" content="{aciklama}">
 <meta name="theme-color" content="#c23a63">
-<link rel="icon" type="image/png" href="/favicon.png">
-<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="stylesheet" href="/assets/site.css?v={surum}">
-<script src="/assets/site.js?v={surum}" defer></script>
+<link rel="icon" type="image/png" href="{taban}favicon.png">
+<link rel="apple-touch-icon" href="{taban}assets/apple-touch-icon.png">
+<link rel="stylesheet" href="{taban}assets/site.css?v={surum}">
+<script src="{taban}assets/site.js?v={surum}" defer></script>
 </head>
 <body>
 <header class="band"><div class="wrap">
- <a class="brand" href="/" data-keep><img src="/assets/icon-192.png" alt="" width="48" height="48"><span class="name">Peyvok</span></a>
+ <a class="brand" href="{taban}" data-keep><img src="{taban}assets/icon-192.png" alt="" width="48" height="48"><span class="name">Peyvok</span></a>
  <nav aria-label="Menü">{menu}</nav>
 </div></header>
 <main class="wrap">
@@ -81,12 +83,14 @@ SABLON = """<!DOCTYPE html>
 def main():
     for kaynak, cikti, anahtar, (t_ku, t_tr, t_en), aciklama in SAYFALAR:
         icerik = (KOK / "_icerik" / kaynak).read_text(encoding="utf-8").strip()
+        icerik = icerik.replace('src="/assets/', f'src="{TABAN}assets/').replace('href="/"', f'href="{TABAN}"')
         menu = " ".join(
-            f'<a href="{yol}" data-keep{" aria-current=page" if k == anahtar else ""}>{etiket(*ad)}</a>'
+            f'<a href="{TABAN}{yol}" data-keep{" aria-current=page" if k == anahtar else ""}>{etiket(*ad)}</a>'
             for k, yol, ad in MENU)
         html = SABLON.format(t_ku=t_ku, t_tr=t_tr, t_en=t_en, aciklama=aciklama,
                              surum=SURUM, menu=menu, icerik=icerik,
-                             alt=" · ".join(f'<a href="{yol}" data-keep>{etiket(*ad)}</a>' for _, yol, ad in MENU))
+                             alt=" · ".join(f'<a href="{TABAN}{yol}" data-keep>{etiket(*ad)}</a>' for _, yol, ad in MENU),
+                             taban=TABAN)
         yol = KOK / cikti
         yol.parent.mkdir(parents=True, exist_ok=True)
         yol.write_text(html, encoding="utf-8")
