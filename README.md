@@ -21,7 +21,7 @@ GitHub Pages üzerinde ücretsiz yayımlanır; sunucu gerekmez.
 ## Yayına almadan önce yapılacaklar
 
 - [ ] Alan adı alındıktan sonra: `build.py` içindeki `TABAN` değerini `"/"` yap, `python3 build.py`, köke `CNAME` dosyası (içinde yalnız alan adı), GitHub → Settings → Pages → Custom domain, alan adı firmasında DNS kayıtları.
-- [ ] AdMob hesabı açılınca AdMob'un verdiği satırla köke `app-ads.txt`.
+- [x] `app-ads.txt` eklendi (yayıncı kimliği pub-5361860508404167). AdMob bu dosyayı mağaza sayfasındaki web sitesinin **alan adı kökünde** arar: kendi alan adına geçince kendiliğinden doğru yerde olur; o zamana kadar kamurantoktanis.github.io kökü için ayrı bir 'kamurantoktanis.github.io' deposu gerekir.
 - [ ] Mağaza bağlantıları çıkınca ana sayfadaki "yakında" düğmeleri gerçek bağlantılarla değiştirilecek.
 - [ ] Uygulamadaki `PRIVACY_URL` (peyvok-app/src/config.ts) yeni adrese çevrilecek.
 
