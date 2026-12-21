@@ -32,7 +32,7 @@ SAYFALAR = [
      "Peyvok support and frequently asked questions."),
     ("credits.html", "credits/index.html", "credits",
      ("Peyvok — Çavkanî", "Peyvok — Kaynaklar", "Peyvok — Credits"),
-     "Music and photo credits for Peyvok."),
+     "Music and image credits for Peyvok."),
     ("404.html", "404.html", None,
      ("Peyvok — Rûpel nehat dîtin", "Peyvok — Sayfa bulunamadı", "Peyvok — Page not found"),
      "Page not found."),
