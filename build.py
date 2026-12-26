@@ -12,7 +12,7 @@ Sonra değişen dosyalar GitHub'a gönderilir; GitHub Pages siteyi kendisi yayı
 from pathlib import Path
 
 KOK = Path(__file__).parent
-SURUM = "2026-12-15b"  # css/js önbellek anahtarı; stil değişince güncelle
+SURUM = "2026-12-26"  # css/js önbellek anahtarı; stil değişince güncelle
 # Sitenin kök yolu (GitHub Pages proje sitesi: kamurantoktanis.github.io/peyvok-site/)
 TABAN = "/peyvok-site/"
 
@@ -56,14 +56,14 @@ SABLON = """<!DOCTYPE html>
 <meta name="title-ku" content="{t_ku}"><meta name="title-tr" content="{t_tr}"><meta name="title-en" content="{t_en}">
 <meta name="description" content="{aciklama}">
 <meta name="theme-color" content="#c23a63">
-<link rel="icon" type="image/png" href="{taban}favicon.png">
-<link rel="apple-touch-icon" href="{taban}assets/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="{taban}favicon.png?v={surum}">
+<link rel="apple-touch-icon" href="{taban}assets/apple-touch-icon.png?v={surum}">
 <link rel="stylesheet" href="{taban}assets/site.css?v={surum}">
 <script src="{taban}assets/site.js?v={surum}" defer></script>
 </head>
 <body>
 <header class="band"><div class="wrap">
- <a class="brand" href="{taban}" data-keep><img src="{taban}assets/icon-192.png" alt="" width="48" height="48"><span class="name">Peyvok</span></a>
+ <a class="brand" href="{taban}" data-keep><img src="{taban}assets/icon-192.png?v={surum}" alt="" width="48" height="48"><span class="name">Peyvok</span></a>
  <nav aria-label="Menü">{menu}</nav>
 </div></header>
 <main class="wrap">
