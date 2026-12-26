@@ -19,8 +19,8 @@ TABAN = "/peyvok-site/"
 SAYFALAR = [
     # (içerik dosyası, çıktı yolu, menü anahtarı, başlıklar ku/tr/en, açıklama)
     ("index.html", "index.html", "home",
-     ("Peyvok — Lîstika peyvan a Kurmancî", "Peyvok — Kurmancî kelime oyunu", "Peyvok — Kurmanji word game"),
-     "Peyvok: Kurmancî (Kurmanji Kurdish) word-connect game for iPhone, iPad and Android."),
+     ("Peyvok — Lîstika peyvan a kurdî", "Peyvok — Kürtçe kelime oyunu", "Peyvok — Kurdish word game"),
+     "Peyvok: Kurdish word-connect game for iPhone, iPad and Android."),
     ("privacy.html", "privacy/index.html", "privacy",
      ("Peyvok — Polîtîkaya Nepenîtiyê", "Peyvok — Gizlilik politikası", "Peyvok — Privacy policy"),
      "Peyvok privacy policy."),
@@ -55,7 +55,7 @@ SABLON = """<!DOCTYPE html>
 <title>{t_tr}</title>
 <meta name="title-ku" content="{t_ku}"><meta name="title-tr" content="{t_tr}"><meta name="title-en" content="{t_en}">
 <meta name="description" content="{aciklama}">
-<meta name="theme-color" content="#c23a63">
+<meta name="theme-color" content="#3B2416">
 <link rel="icon" type="image/png" href="{taban}favicon.png?v={surum}">
 <link rel="apple-touch-icon" href="{taban}assets/apple-touch-icon.png?v={surum}">
 <link rel="stylesheet" href="{taban}assets/site.css?v={surum}">
@@ -68,7 +68,7 @@ SABLON = """<!DOCTYPE html>
 </div></header>
 <main class="wrap">
 <div class="langs" role="group" aria-label="Ziman · Dil · Language">
- <button type="button" data-set="ku" aria-pressed="false">Kurmancî</button>
+ <button type="button" data-set="ku" aria-pressed="false">Kurdî</button>
  <button type="button" data-set="tr" aria-pressed="false">Türkçe</button>
  <button type="button" data-set="en" aria-pressed="false">English</button>
 </div>
