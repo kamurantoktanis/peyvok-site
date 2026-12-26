@@ -12,7 +12,7 @@ Sonra değişen dosyalar GitHub'a gönderilir; GitHub Pages siteyi kendisi yayı
 from pathlib import Path
 
 KOK = Path(__file__).parent
-SURUM = "2026-12-26"  # css/js önbellek anahtarı; stil değişince güncelle
+SURUM = "2026-12-26b"  # css/js önbellek anahtarı; stil değişince güncelle
 # Sitenin kök yolu (GitHub Pages proje sitesi: kamurantoktanis.github.io/peyvok-site/)
 TABAN = "/peyvok-site/"
 
